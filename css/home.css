@@ -1,0 +1,792 @@
+html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden; /* Ini jurus pamungkas buat nutup lubang di pinggir */
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+* {
+    box-sizing: border-box; /* Memastikan padding tidak menambah lebar elemen */
+}
+
+body {
+    background-color: #FFFDF9; /* Samakan warna background body dengan warna section kertasmu */
+}
+
+/* ==========================================
+    FIX: HERO SECTION ONLY (NAIK KE GARIS MERAH)
+========================================= */
+
+.hero {
+    /* 1. UKURAN & POSISI */
+    min-height: 100vh; /* Gunakan min-height agar konten tidak terpotong di layar kecil */
+    width: 100%;
+    display: flex;
+    
+    /* 2. PERBAIKAN UTAMA: */
+    /* Ubah dari 'center' ke 'flex-start' agar kita bisa kontrol jarak atasnya */
+    align-items: flex-start; 
+    justify-content: center;
+    
+    /* 3. MEMBERI RUANG UNTUK NAVBAR */
+    /* Padding atas disesuaikan (160px) agar teks turun di bawah navbar kapsulmu */
+    padding: 160px 10% 80px; 
+    
+    background: linear-gradient(180deg, #F8F6FF 0%, #FFFFFF 100%);
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    margin: 0; 
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    align-items: center;
+    transform: translateY(-40px); 
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-10px);
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    font-weight: 800;
+    color: #333;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 480px;
+    line-height: 1.6;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 80px;
+}
+
+.hero-main-img {
+    width: 150%;
+    max-width: 700px;
+    filter: drop-shadow(0 30px 60px rgba(139, 108, 255, 0.18));
+    animation: floatMascot 6s ease-in-out infinite;
+}
+
+@keyframes floatMascot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --- BUTTONS BASE (Global) --- */
+.btn-primary, .btn-secondary {
+    padding: 18px 38px;
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-block;
+    cursor: pointer;
+    /* transition: SAMAKAN agar gerakan bouncy-nya identik */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+}
+
+/* TOMBOL UNGU (Check in now) */
+.btn-primary {
+    background: #8B6CFF;
+    color: white !important;
+    box-shadow: 0 12px 30px rgba(139, 108, 255, 0.35);
+    border: none;
+}
+
+/* TOMBOL PUTIH (Explore Feelio) */
+.btn-secondary {
+    background: white;
+    color: #8B6CFF !important;
+    border: 2px solid #F0EFFF;
+}
+
+/* --- ANIMASI HOVER: Keduanya Naik Bareng --- */
+.btn-primary:hover, .btn-secondary:hover {
+
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(139, 108, 255, 0.4);
+}
+
+.btn-primary:hover {
+    background: #7A5AE0;
+}
+
+.btn-secondary:hover {
+    background: #F8F6FF;
+    border-color: #8B6CFF;
+}
+
+/* Efek saat diklik (Optional) */
+.btn-primary:active, .btn-secondary:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+.info-grid {
+    /* Gunakan padding 20px di kiri kanan agar konten tidak mepet layar HP */
+    padding: 80px 20px; 
+    
+    background-image: url('../assets/images/features-bg.png'); 
+    
+    /* KUNCINYA: 100% 100% agar tekstur tetap pas di kotak, tapi lubang tertutup */
+    background-size: 100% 100%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    background-color: #FFFDF9; 
+    border-radius: 80px 80px 0 0;
+    
+    margin-top: -60px; 
+    position: relative;
+    z-index: 10;
+
+    /* Menghapus lubang sisa yang 'bocor' di luar border radius */
+    overflow: hidden; 
+}
+.info-container {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+    /* INI KUNCINYA: Membuat teks rata tengah secara vertikal */
+    align-items: center; 
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.info-header h2 {
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #333;
+    /* Menghilangkan margin atas-bawah agar tidak mendorong kontainer */
+    margin: 0 0 15px 0; 
+}
+
+.info-header p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #444;
+    margin: 0; /* Menghilangkan margin sisa */
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: transparent;
+    transition: transform 0.3s ease;
+}
+
+.info-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background-color: #F0EFFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.info-icon-wrapper img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.info-text h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 700;
+}
+
+.info-text p {
+    font-size: 15px;
+    color: #777;
+    line-height: 1.6;
+}
+
+.features {
+    padding: 20px 10% 80px;
+    text-align: center;
+    position: relative;
+    /* Naikkan sedikit z-index agar menutupi section sebelumnya dengan sempurna */
+    z-index: 12; 
+    background: #FFFFFF; 
+    border-radius: 0;
+    /* Tambahkan margin-top negatif sedikit untuk menutup celah saat scroll */
+    margin-top: -2px; 
+    overflow: visible; /* Ubah ke visible agar bayangan (shadow) kotak tidak terpotong */
+}
+
+.features-header span {
+    color: #8B6CFF; 
+    font-weight: 700;
+    font-size: 50px; 
+    display: block;
+    margin-bottom: 5px;
+}
+
+.features-header h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #333; 
+}
+
+.features-header p {
+    color: rgba(51, 51, 51, 0.6); 
+    font-weight: 500;
+    font-size: 18px;
+    margin-bottom: 60px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    /* Menggunakan ungu sangat muda dengan transparansi (0.5 atau 50%) */
+    background: rgba(139, 108, 255, 0.08); 
+    
+    padding: 30px 20px; 
+    border-radius: 40px; 
+    border: 1px solid rgba(139, 108, 255, 0.15); /* Garis tepi ungu tipis */
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 380px; 
+    
+    /* Efek blur di belakang kotak agar terlihat lebih premium */
+    backdrop-filter: blur(5px); 
+    box-shadow: none; /* Menghapus shadow agar terlihat clean seperti gambar */
+}
+
+/* Efek saat kursor menempel di kotak */
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: rgba(139, 108, 255, 0.15); /* Sedikit lebih gelap saat hover */
+    border-color: #8B6CFF;
+}
+
+.feature-card img {
+    width: 100%;
+    max-width: 120px; 
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.arrow-icon {
+    width: 44px;
+    height: 44px;
+    background: white; /* Background tombol panah tetap putih */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #8B6CFF;
+    margin-top: auto; 
+    transition: all 0.3s ease;
+}
+
+/* 4. STATS BAR - FIX POSISI NAIK */
+.stats-bar {
+    width: 100%;
+    height: 100px; /* Memberi ruang agar section di bawahnya tidak menempel */
+    display: flex;
+    justify-content: center;
+    position: relative; 
+    background: #FFFFFF; /* Pastikan satu halaman tetap putih */
+    z-index: 100;
+}
+
+.stats-container {
+    /* POSISI ABSOLUTE: Menarik paksa kotak keluar dari aliran dokumen */
+    position: absolute;
+    top: -17px; /* UBAH ANGKA INI: Semakin besar minusnya, semakin tinggi dia naik */
+    
+    /* UKURAN: Memanjangkan kotak ke samping */
+    width: 150%;
+    max-width: 1300px; 
+    
+    /* BACKGROUND */
+    background-image: url('../assets/images/stats-bg.png');
+    background-size: 100% 120%;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* TATA LETAK ISI */
+    display: flex;
+    align-items: center;
+    padding: 60px 50px;
+    gap: 20px;
+    
+    /* EFEK VISUAL */
+    filter: drop-shadow(0 15px 30px rgba(139, 108, 255, 0.15));
+}
+
+.stat-mascot-wrapper {
+    flex-shrink: 0;
+}
+
+.stats-mascot-img {
+    width: 200px; /* Ukuran maskot berkedip */
+    height: auto;
+}
+
+.stats-content-wrapper {
+    display: flex;
+    flex: 1;
+    justify-content: space-around; /* Menyebarkan konten agar tidak menumpuk di kanan */
+    align-items: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.stat-icon img {
+    width: 40px; /* Ikon kecil di atas sesuai referensi */
+    height: auto;
+    margin-bottom: 8px;
+}
+
+.stat-text-group h3 {
+    font-size: 26px;
+    color: #8B6CFF;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-text-group p {
+    font-size: 12px;
+    color: #777;
+    font-weight: 500;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(139, 108, 255, 0.15);
+    margin: 0 15px;
+}
+
+/* --- QUOTE SECTION STYLES --- */
+.quote-section {
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+    background-color: #FFFFFF;
+}
+
+.quote-container {
+    background-image: url('../assets/images/quote-bg.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 90%;
+    max-width: 1250px; 
+    /* Padding disimetriskan agar konten benar-benar di tengah area kertas */
+    padding: 40px 80px 40px 120px; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; /* Mengarahkan seluruh grup konten ke tengah */
+    min-height: 250px; 
+    margin-top: 30px;
+    position: relative;
+}
+
+.quote-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Jarak antara tanda kutip dan teks */
+    /* flex: 1 dihapus agar tanda kutip kanan tidak terdorong jauh */
+}
+
+.quote-mark {
+    font-size: 50px;
+    color: #8B6CFF;
+    font-family: serif;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* WRAPPER SLIDER */
+.quote-text-wrapper {
+    display: grid;
+    align-items: center;
+    justify-items: center; /* Memastikan teks slider rata tengah */
+    /* flex: 1 dihapus agar ukuran wrapper mengikuti panjang teks saja */
+    min-width: 300px; /* Jaga agar area teks punya ruang minimal */
+}
+
+.quote-item {
+    grid-column: 1;
+    grid-row: 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.6s ease-in-out;
+    text-align: center; /* Memastikan teks di dalam item rata tengah */
+}
+
+.quote-item.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.quote-text-line {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+    line-height: 1.3;
+    white-space: nowrap; /* Mencegah teks turun baris jika tidak perlu */
+}
+
+/* --- POSISI MASKOT --- */
+.quote-mascot-box {
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Margin kiri ditambah agar ada jarak manis antara grup kutipan & maskot */
+    margin-left: 80px; 
+    flex-shrink: 0;
+    
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal.active .quote-mascot-box {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.quote-mascot-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* 6. FINAL CTA */
+.final-cta {
+    padding: 0 10% 100px; /* Padding atas diubah jadi 0 */
+    margin-top: -50px;    /* Gunakan angka negatif untuk menariknya ke atas */
+}
+
+.cta-box {
+    /* Menggunakan Background Gambar */
+    background-image: url('../assets/images/cta-bg.png'); 
+    background-size: 100% 100%; /* Agar gambar BG menutup sempurna */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    border-radius: 50px;
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* Memberi ruang lebih besar untuk teks */
+    align-items: center;
+    color: #333; /* UBAH KE GELAP agar sesuai referensi */
+    max-width: 1250px;
+    margin: -125px auto 0;
+    overflow: visible; /* Penting agar maskot bisa sedikit keluar kotak */
+    position: relative;
+}
+
+.cta-content h2 {
+    font-size: 45px; /* Ukuran diperbesar sesuai ref */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #2D2D2D; /* Warna teks gelap */
+}
+
+.cta-content p {
+    font-size: 17px;
+    color: #555; /* Warna abu-abu gelap */
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* --- CTA BUTTONS BASE --- */
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.cta-buttons a {
+    display: inline-block;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    /* transition: Menggunakan cubic-bezier agar bouncy seperti di video */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+/* Tombol Primary (UNGU) */
+.cta-buttons .btn-primary {
+    background: #8B6CFF !important;
+    color: white !important;
+    box-shadow: 0 10px 20px rgba(139, 108, 255, 0.3);
+}
+
+/* Tombol Secondary (PUTIH) */
+.cta-buttons .btn-secondary {
+    background: white !important;
+    color: #8B6CFF !important;
+    border: 1px solid #F0F0F0;
+}
+
+/* --- ANIMASI HOVER SESUAI VIDEO --- */
+.cta-buttons a:hover {
+    /* Menghilangkan translateY agar fokus ke pembesaran (scale) */
+    transform: scale(1.08); 
+    box-shadow: 0 15px 30px rgba(139, 108, 255, 0.4);
+}
+
+.cta-buttons .btn-primary:hover {
+    background: #7a5ce5 !important; /* Ungu sedikit lebih deep saat di hover */
+}
+
+.cta-buttons .btn-secondary:hover {
+    border-color: #8B6CFF;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Efek saat tombol ditekan (Click) */
+.cta-buttons a:active {
+    transform: scale(0.95);
+}
+
+/* --- VISUAL MASKOT --- */
+.cta-visual {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.cta-visual img {
+    width: 130%;
+    max-width: 500px; 
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    margin-right: -40px;
+    /* Tambahan: Animasi maskot melayang halus agar makin mirip video */
+    animation: floatMascot 4s ease-in-out infinite;
+}
+
+@keyframes floatMascot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Tombol Primary (UNGU) */
+.cta-buttons .btn-primary {
+    background: #8B6CFF !important;
+    color: white !important;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(139, 108, 255, 0.3);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Tombol Secondary (PUTIH) */
+.cta-buttons .btn-secondary {
+    background: white !important;
+    color: #8B6CFF !important;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #F0F0F0;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.cta-buttons a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+}
+
+.cta-visual {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.cta-visual img {
+    width: 130%; /* Ukuran diperbesar agar terlihat menonjol */
+    max-width: 500px; 
+    height: auto;
+    /* Memberikan efek melayang sedikit agar dinamis */
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    margin-right: -40px; /* Menarik maskot sedikit ke arah kanan luar */
+}
+
+/* 8. HELPERS */
+.purple-text { color: #8B6CFF; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Update semua section utama menjadi putih */
+.hero, 
+.info-grid, 
+.features, 
+.stats-bar, 
+.quote-section, 
+.final-cta {
+    background-color: #FFFFFF !important; /* Gunakan !important jika ada bentrokan */
+    margin: 0; /* Pastikan tidak ada margin yang membuat celah antar section */
+}
+
+/* =========================
+    9. RESPONSIVE SYSTEM
+========================= */
+
+/* Untuk Layar Tablet & HP */
+@media (max-width: 992px) {
+    .hero-container {
+        flex-direction: column-reverse; /* Mascot di atas atau bawah teks */
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom saja di tablet */
+        gap: 20px;
+    }
+
+    .stats-content-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Statistik jadi 2x2 */
+        gap: 20px;
+    }
+
+    .stat-divider { display: none; }
+}
+
+/* Khusus Layar HP (Sangat Penting) */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons button {
+        width: 100%; /* Tombol jadi lebar penuh agar mudah diklik di HP */
+    }
+
+    .info-cards, .feature-grid {
+        grid-template-columns: 1fr; /* Paksa jadi 1 kolom saja */
+    }
+
+    .stats-content-wrapper {
+        grid-template-columns: 1fr; /* Statistik berbaris ke bawah */
+    }
+
+    .quote-content {
+        font-size: 18px;
+        padding: 20px;
+    }
+
+    .cta-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mascot-bubble {
+        width: 150px; /* Perkecil ukuran mascot di footer agar tidak makan tempat */
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-container, .info-container, .cta-box { grid-template-columns: 1fr; text-align: center; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; padding-top: 0; }
+    .hero-visual { order: -1; }
+    .hero-main-img { width: 90%; }
+    .info-cards { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-buttons { justify-content: center; }
+    .cta-visual { justify-content: center; margin-top: 40px; }
+    .stats-container { flex-direction: column; }
+    .stat-divider { display: none; }
+}

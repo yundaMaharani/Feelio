@@ -1,0 +1,1153 @@
+/* =========================================
+   DAILY LIGHT PAGE STYLES (FINAL FIX)
+   ========================================= */
+
+/* 1. Reset & Base (UPDATE) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, button, input, select, textarea {
+    font-family: 'Poppins', sans-serif; /* Paksa semua elemen pakai Poppins */
+}
+
+/* 2. Layout Wrapper */
+.daily-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 40px 40px;
+    padding-top: 100px;
+    /* Ganti background luar jika perlu (opsional) */
+    background-image:url('../assets/images/daily-light-bg.png')
+}
+
+.daily-card {
+    /* MENGGUNAKAN KODE WARNA (Bukan Image) */
+    /* Ungu sangat muda dan bersih sesuai referensi */
+    background-color: #FFFDF9;
+    
+    margin-top: 20px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    border-radius: 60px;
+    display: flex;
+    justify-content: center;
+    padding: 40px 40px 40px;
+    /* Shadow ungu lembut agar kartu terlihat mengapung */
+    box-shadow: 0 20px 60px rgba(139, 108, 255, 0.1);
+    border: 1px solid rgba(139, 108, 255, 0.1);
+}
+
+.daily-content { 
+    text-align: center; 
+    width: 100%; 
+}
+
+.badge {
+    color: #8B6CFF;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 50px;
+    font-weight: 800;
+    color: #333;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #8B6CFF;
+}
+
+/* =========================================
+   3. FORTUNE COOKIES GRID (WITH HOVER EFFECT)
+   ========================================= */
+
+/* 3. FORTUNE COOKIES GRID (REVISED) */
+.cookies-grid {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 60px 0 20px 0;
+}
+
+.cookie-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    width: 200px;
+    height: 200px;
+    /* Pastikan lingkaran tidak terpotong saat membesar */
+    overflow: visible; 
+}
+
+/* Perbaikan Lingkaran Putih Transparan (Bukan Shadow) */
+.cookie-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Tetap pakai translate agar presisi di tengah */
+    transform: translate(-50%, -50%) scale(0);
+    width: 200px; /* Ukuran bisa kamu sesuaikan */
+    height: 200px;
+    
+    /* Ganti background menjadi warna solid transparan */
+    /* 255, 255, 255 adalah Putih | 0.4 adalah tingkat transparansinya (40%) */
+    background-color: #F3EFFF; 
+    
+    border-radius: 50%; /* Menjamin bentuknya bulat sempurna */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hover Effect */
+.cookie-item:hover .cookie-circle {
+    /* Scale 1.2 atau 1.3 sudah cukup untuk membuat lingkaran terlihat rapi di belakang kue */
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+}
+
+/* --- Styling Gambar Cookie Utama --- */
+.cookie-item img {
+    width: 180px;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Pastikan origin-nya di tengah agar zoom-nya rapi */
+    transform-origin: center; 
+}
+
+/* Efek Hover Default (Kuki Kiri & Tengah) */
+.cookie-item:hover img {
+    transform: scale(1.3) rotate(15deg);
+}
+
+/* --- KHUSUS KUKI KANAN (MIRROR) --- */
+
+/* Kondisi Awal: Mirror Horizontal */
+.cookie-mirror img {
+    /* Gunakan satu baris transform saja */
+    transform: scaleX(-1);
+}
+
+/* Kondisi Hover: Mirror + Zoom + Rotate */
+.cookie-mirror:hover img {
+    /* Kuncinya: scaleX(-1) harus di depan agar porosnya tidak geser saat membesar */
+    transform: scaleX(-1) scale(1.3) rotate(-15deg);
+}
+
+.choose-instruction {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* --- Tombol Save Quote Flat Style --- */
+.btn-save-quote {
+    background: #8B6CFF;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px; /* Pill shape */
+    font-weight: 400;
+    font-size: 15px;
+    cursor: pointer;
+    width: 80%;
+    max-width: 220px;
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Jarak ikon ke teks */
+    transition: 0.3s;
+}
+
+.btn-save-quote i {
+    width: 18px; /* Ukuran ikon flat */
+    height: 18px;
+    stroke-width: 2.5px; /* Ketebalan garis ikon flat */
+}
+
+.btn-save-quote:hover {
+    background: #7655FF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(139, 108, 255, 0.2);
+}
+
+/* 5. Result Section (Mascot Purple Box) - FIXED */
+.result-section {
+    margin-top: 60px;
+    width: 100%;
+    display: none; /* Default sembunyi, muncul via JS */
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Pastikan section muncul saat class .hidden dihapus */
+.result-section:not(.hidden) {
+    display: flex !important;
+}
+
+/* Box utama dengan gradasi ungu sesuai referensi */
+.mascot-quote-box {
+    /* 1. Paksa hapus border & outline */
+    border: none !important;
+    outline: none !important;
+
+    /* 2. ZOOM IMAGE: Kita pakai 110% agar pinggirannya terpotong keluar */
+    background-image: url('../assets/images/bg-result.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 110% auto !important; /* <--- ZOOM DI SINI (110% lebar) */
+    
+    /* 3. POTONG SISA ZOOM: Agar bagian yang di-zoom tidak keluar dari radius */
+    overflow: hidden;
+    position: relative;
+
+    /* Styling lainnya tetap sama */
+    border-radius: 40px;
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 60px;
+    max-width: 1050px;
+    width: 100%;
+    margin: 0 auto 30px;
+    box-shadow: 0 15px 45px rgba(139, 108, 255, 0.1);
+}
+.mascot-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0; /* Mencegah gambar gepeng saat layar mengecil */
+}
+
+.mascot-wrapper img {
+    width: 250px !important; /* Ukuran yang pas, tidak terlalu raksasa */
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(139, 108, 255, 0.2));
+}
+
+.mascot-wrapper img:hover {
+    transform: scale(1.05);
+}
+
+/* --- 5. Quote Content Styling --- */
+.quote-content {
+    flex: 1;
+    text-align: left; /* Rata kiri agar terlihat seperti gaya kartu kutipan profesional */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.quote-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    font-style: italic;
+}
+
+.quote-content p {
+    font-size: 16px;
+    color: #8B6CFF; /* Warna ungu pengirim */
+    font-weight: 600;
+    margin: 0;
+}
+
+/* --- 6. Quote Action Buttons (The Ultimate Fix) --- */
+.quote-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    /* Kita pakai margin di tombolnya saja supaya lebih pasti jaraknya */
+    width: 100% !important;
+    margin-top: -5px !important;
+}
+
+/* Kita atur jarak langsung di tombolnya */
+.quote-actions .btn-outline {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;           /* Jarak icon ke teks di DALAM tombol */
+    padding: 12px 24px;
+    border-radius: 20px;
+    
+    /* INI KUNCINYA: Pakai margin kiri-kanan agar tombol menjauh */
+    margin: 0 15px !important; 
+    
+    /* Pastikan lebar tombol otomatis mengikuti isi teksnya saja */
+    width: auto !important;
+    min-width: 160px;
+}
+
+.btn-outline {
+    background: white;
+    border: 2px solid #E0E0E0;
+    padding: 14px 30px;
+    border-radius: 16px;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    display: inline-flex; /* Agar icon dan text sejajar */
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    min-width: 180px;
+    justify-content: center;
+}
+
+.btn-outline:hover {
+    border-color: #8B6CFF;
+    color: #8B6CFF;
+    background-color: #F0EFFF;
+    transform: translateY(-2px);
+}
+
+/* 7. Utilities */
+.hidden { 
+    display: none !important; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(30px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* 9. Responsive Mobile */
+@media (max-width: 768px) {
+    .daily-card { padding: 40px 20px 60px; }
+    h1 { font-size: 32px; }
+    .cookies-grid { gap: 15px; margin: 30px 0 10px; }
+    .cookie-item img { width: 100px; }
+    
+    .quote-text-overlay { 
+        left: 50%; 
+        width: 85%; 
+        top: 45%; 
+    }
+    
+    .quote-actions { 
+        flex-direction: column; 
+        gap: 15px; 
+    }
+    
+    .btn-outline {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+/* =========================================
+   CLEAN POP-UP SYSTEM (FINAL VERSION)
+   ========================================= */
+
+/* --- Overlay: Memudar Halus --- */
+.popup-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(8px);
+    
+    /* Transisi durasi 0.4s (Standard Smooth) */
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Saat Sembunyi */
+.popup-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* --- Content: Animasi Masuk & Keluar --- */
+.popup-content {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 40px;
+    text-align: center;
+    max-width: 340px;
+    width: 85%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+    position: relative;
+    
+    /* Animasi Masuk: Durasi 0.4s dengan kurva bouncy yang elegan */
+   animation: mirrorIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Animasi Keluar: Durasi 0.4s agar tidak kaget */
+.popup-content.closing {
+    animation: mirrorOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Keyframe Masuk: Dari kecil/transparan ke normal */
+@keyframes mirrorIn {
+    0% { 
+        transform: scale(0.7); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+}
+
+/* Keyframe Keluar: Kebalikan dari mirrorIn */
+@keyframes mirrorOut {
+    0% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: scale(0.7); /* Kembali ke ukuran awal saat masuk tadi */
+        opacity: 0; 
+    }
+}
+
+.paper-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Beri sedikit ruang vertikal agar gambar besar tidak mepet tombol */
+    padding: 20px 0; 
+    
+    /* Penting: Biarkan gambar meluap sedikit tapi tetap di tengah */
+    overflow: visible; 
+}
+
+.paper-visual img {
+    /* Naikkan persentase untuk memperbesar */
+    width: 125%; 
+    
+    /* Hapus atau naikkan max-width agar tidak tertahan ukurannya */
+    max-width: none; 
+    
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    
+    /* Biarkan bayangannya agak besar agar terlihat 'deep' */
+    filter: drop-shadow(0 15px 30px rgba(139, 108, 255, 0.4));
+}
+
+/* Container teks di atas kertas */
+.quote-text-container {
+    position: absolute;
+    /* 1. Atur titik tengah vertikal (sesuaikan persentasenya) */
+    top: 58%; 
+    left: 50%;
+    
+    /* 2. Gunakan transform agar benar-benar presisi di tengah */
+    transform: translate(-50%, -50%);
+    
+    /* 3. Batasi lebar teks agar tidak meluber keluar pinggiran kertas */
+    width: 60%; 
+    
+    /* 4. Pastikan teks rata tengah secara horizontal */
+    text-align: center;
+    
+    /* 5. Pastikan urutan tumpukan berada di atas gambar kertas */
+    z-index: 2; 
+}
+
+#popup-text {
+    font-size: 16px; /* Atau sesuaikan dengan selera */
+    font-weight: 500;
+    line-height: 1.4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Tambahkan ini untuk mengatur area tombol di bawah gambar kertas */
+.popup-actions {
+    margin-top: 10px; /* Kurangi margin atas area tombol */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px; /* Jarak antar tombol diperkecil */
+}
+
+/* --- Style Minimalis & Elegan untuk Maybe Later --- */
+.btn-maybe {
+    display: inline-block;
+    color: #A084FF; /* Warna ungu yang lebih soft agar tidak balapan dengan tombol utama */
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: transparent;
+    
+    /* Transisi super halus menggunakan cubic-bezier */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animasi Hover: Zoom dikit & warna ungu lebih pekat */
+.btn-maybe:hover {
+    color: #8B6CFF;      /* Warna berubah jadi ungu utama */
+    transform: scale(1.1); /* Zoom dikit (10%) */
+}
+
+/* Efek saat diklik: mengecil dikit (feedback) */
+.btn-maybe:active {
+    transform: scale(0.95);
+}
+
+/* Utilitas Sembunyikan */
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   5. RESULT SECTION (MODERN FLEXBOX)
+   ========================================= */
+.result-section {
+    margin-top: 60px;
+    width: 100%;
+    display: none; /* Default sembunyi */
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Munculkan saat class .hidden dihapus oleh JS */
+.result-section:not(.hidden) {
+    display: flex !important;
+}
+
+/* Box Ungu Maskot (Ganti sistem tumpuk jadi berdampingan) */
+.mascot-quote-box {
+    background: linear-gradient(90deg, #EBE5FF 0%, #F5F3FF 100%);
+    border-radius: 40px;
+    padding: 40px 50px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 30px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(139, 108, 255, 0.05);
+}
+
+.mascot-wrapper img {
+    width: 150px; /* Ukuran maskot */
+    height: auto;
+}
+
+.quote-content {
+    flex: 1;
+}
+
+.quote-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.quote-content p {
+    font-size: 15px;
+    color: #8B6CFF;
+    font-weight: 600;
+}
+
+/* 6. Tombol Share & Save Card */
+.quote-actions {
+    display: flex !important;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin: 20px 0 50px;
+}
+
+.btn-outline {
+    background: white;
+    border: 2px solid #d3d0fb;
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-weight: 600;
+    color: #8B6CFF;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    border-color: #8B6CFF;
+    color: #8B6CFF;
+    background-color: #F0EFFF;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   7. ZEN CARD PROMO (FIXED: RAMPING & POP-OUT)
+   ========================================= */
+.zen-card-promo {
+    background: #FFF9E5; 
+    border-radius: 40px;
+    
+    /* Box tetap ramping karena padding vertikal kecil */
+    padding: 30px 60px;
+    
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    
+    max-width: 1050px; 
+    width: 100%;
+    margin: 80px auto; /* Margin luar ditambah agar gambar yang melayang tidak menabrak section lain */
+    
+    /* Agar gambar yang melayang (absolute) bisa diposisikan terhadap box ini */
+    position: relative;
+    overflow: visible !important; 
+    
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+
+    transform: translateY(-45px); /* Ubah angka ini untuk naik lebih tinggi/rendah */
+}
+
+/* Bagian Teks (Kiri) */
+.promo-text {
+    flex: 0 0 40%; /* Mengunci lebar teks agar tidak bergeser */
+    text-align: left;
+    z-index: 2;
+}
+
+.promo-text h3 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.promo-text p {
+    font-size: 14px;
+    color: #666;
+    max-width: 320px;
+    line-height: 1.4;
+}
+
+/* Bagian Tombol (DIGESER KE KIRI) */
+.promo-action {
+    flex: 1; 
+    display: flex;
+    /* 1. Ganti dari center ke flex-start agar geser ke kiri */
+    justify-content: flex-start; 
+    
+    /* 2. Tambahkan margin agar ada jarak manis dari teks kiri */
+    margin-left: 50px; 
+    
+    position: relative; 
+    z-index: 20; 
+}
+
+.btn-primary-small {
+    margin-top: 20px;
+    background: #8B6CFF;
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(139, 108, 255, 0.2);
+}
+
+/* Bagian Gambar (Kanan - MELAYANG/ABSOLUTE) */
+.promo-image-container {
+    /* Kita tidak pakai flex:1 di sini agar tidak memakan ruang box krem */
+    position: absolute; 
+    right: 20px; /* Menjorok keluar sedikit ke kanan */
+    top: 35%;
+    transform: translateY(-50%); /* Agar gambar melayang tepat di tengah secara vertikal */
+    z-index: 3;
+}
+
+.promo-image-container img {
+    /* Ukuran besar sesuai keinginanmu */
+    width: 330px; 
+    height: auto;
+    display: block;
+    
+    /* Efek bayangan agar kartu terlihat benar-benar di depan box krem */
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+    
+    /* Opsional: sedikit rotasi agar lebih dinamis seperti referensi */
+    transform: rotate(-2deg); 
+}
+
+/* =========================================
+   8. EXTRA INFO SECTION (UPDATE UKURAN)
+   ========================================= */
+.extra-info-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Jarak antar kotak sedikit dirapatkan */
+    
+    /* 1. UBAH INI: Perkecil max-width agar seluruh section menyusut */
+    max-width: 900px; /* Sebelumnya mungkin 1050px, ganti ke 900px atau 850px */
+    
+    width: 100%;
+    margin: -95px auto 80px; 
+    position: relative;
+    z-index: 5;
+}
+
+.info-card {
+    /* 2. UBAH INI: Perkecil padding agar ruang di dalam kotak tidak terlalu lega */
+    padding: 10px 5px; /* Atas-bawah 20px, Kiri-kanan 25px */
+    margin-top: 20px;
+    background: #F8F5FF;
+    border-radius: 30px; /* Radius sedikit dikecilkan agar proporsional */
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 3. OPSIONAL: Perkecil gambar agar muat di kotak yang lebih kecil */
+.info-visual img {
+    width: 100px; /* Kecilkan dari 130px ke 110px */
+    height: auto;
+}
+
+/* 4. OPSIONAL: Perkecil ukuran teks sedikit agar seimbang */
+.info-content h3 {
+    text-align: left;
+    font-size: 18px; /* Dari 20px ke 18px */
+    margin-bottom: 5px;
+}
+
+.info-content p {
+    text-align: left;
+    font-size: 12px; /* Dari 13px ke 12px */
+}
+
+.streak-card { background: #F8F5FF; }
+
+.tomorrow-card { 
+    text-align: left;
+    background: #F3F0FF; 
+    padding-right: 6px;
+} 
+
+.tomorrow-card .info-visual img {
+    width: 300px; /* Kamu bisa besarkan ukurannya di sini */
+    height: auto;
+}
+
+.info-content h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 8px;
+    margin-left: 25px;
+    margin-top: 10px;
+}
+
+.info-content p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    margin-left: 25px;
+}
+
+/* --- Streak Day Circles --- */
+.streak-days {
+    display: flex;
+    gap: 12px;
+    /* Ubah dari center ke flex-start */
+    justify-content: flex-start; 
+    margin-top: 20px;
+}
+
+.day {
+    width: 32px;
+    height: 32px;
+    background: #EBE4FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #A0A0A0;
+}
+
+.day.active {
+    margin-left: 8px;
+    background: #dcd4f8;
+    color: #8361ff;
+}
+
+.day.active::after {
+    content: '✓';
+    font-weight: 800;
+}
+
+.day.active span { display: none; }
+
+.day.current {
+    background: #FFF9E5;
+    border: 2px solid #FFD700;
+    color: #FF4D4D;
+}
+
+/* --- Visual Image --- */
+.info-visual img {
+    width: 250px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- Support Section --- */
+/* Gunakan blok ini untuk memastikan section berada di bawah, bukan di samping */
+.support-section {
+    display: block; /* Mengembalikan ke blok normal agar tidak terpengaruh flex induk */
+    width: 100%;
+    margin: 50px auto;
+    clear: both; /* Memutuskan aliran float/flex dari elemen sebelumnya */
+}
+
+.support-box {
+    background-color: #F8F5FF;
+    border-radius: 40px;
+    padding: 60px 40px;
+    max-width: 1100px; /* Batas lebar konten */
+    margin: 0 auto;    /* Menengahkan kotak ungu */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.support-box h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.support-box p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* --- Grid 4 Kolom --- */
+.support-grid {
+    display: flex;
+    flex-direction: row;      /* WAJIB: Agar berjejer ke samping */
+    justify-content: center;   /* Menengahkan kumpulan item */
+    align-items: flex-start;
+    gap: 30px;                /* Jarak antar kolom */
+    flex-wrap: nowrap;        /* Mencegah item turun ke bawah jika layar cukup lebar */
+}
+
+.support-item {
+    flex: 1;                  /* Membagi lebar rata 25% per kolom */
+    display: flex;
+    flex-direction: column;   /* Isi item (icon & teks) disusun ke bawah */
+    align-items: center;      /* Menengahkan isi item */
+    max-width: 200px;         /* Membatasi lebar teks agar tidak meluber */
+}
+
+/* --- Lingkaran Icon --- */
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(131, 97, 255, 0.1);
+}
+
+.icon-circle img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.support-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #333;
+}
+
+.support-item span {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    display: block;
+}
+
+/* --- Past Messages Section --- */
+.past-messages-section {
+    width: 100%;
+    margin-top: 60px;
+    text-align: left; /* Header teks tetap di kiri */
+}
+
+.past-messages-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.past-messages-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #333;
+}
+
+.past-messages-section .view-all {
+    color: #8361ff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* --- Container Kartu (Kunci Kolom) --- */
+.messages-container {
+    display: flex;
+    flex-direction: row; /* Berbaris ke samping */
+    gap: 20px;           /* Jarak antar kartu */
+    justify-content: space-between;
+}
+
+/* --- Gaya Kartu Satuan --- */
+.message-card {
+    flex: 1; /* Biar lebarnya bagi rata 3 kolom */
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Shadow halus */
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.message-card:hover {
+    transform: translateY(-5px); /* Efek melayang saat hover */
+}
+
+.message-card .date {
+    font-size: 12px;
+    color: #bbb;
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.message-card p {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Memastikan teks mengambil ruang yang cukup */
+}
+
+/* --- Visual Gambar di Dalam Kartu --- */
+.card-visual {
+    width: 100%;
+    height: 140px;
+    background: #f8f5ff; /* Background ungu muda jika gambar blm load */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Biar gambar tidak gepeng */
+}
+
+/* --- Footer Banner Section --- */
+.footer-banner-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto 60px auto; /* Jarak atas 40px, bawah 60px */
+    align-self: stretch;
+}
+
+.footer-banner-content {
+    background-color: #F3EFFF; /* Warna ungu sangat muda sesuai gambar */
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 80px; /* Padding yang luas agar terlihat lega */
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-banner-text {
+    flex: 1;
+    text-align: left;
+    z-index: 2;
+}
+
+.footer-banner-text h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #8361ff; /* Warna ungu teks yang lebih gelap */
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.footer-banner-text p {
+    font-size: 16px;
+    color: #7A7A7A;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Bagian Visual Maskot --- */
+.footer-banner-visual {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 2;
+}
+
+.footer-banner-visual img {
+    width: 350px; /* Ukuran maskot disesuaikan agar proporsional */
+    height: auto;
+    /* Memberikan sedikit efek bayangan halus pada gambar */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+}
+
+/* --- Responsif untuk layar kecil --- */
+@media (max-width: 992px) {
+    .zen-card-promo {
+        flex-direction: column;
+        padding: 40px 30px;
+        text-align: center;
+        overflow: hidden !important; /* Di HP dimatikan saja efek pop-outnya agar tidak berantakan */
+    }
+    .promo-image-container img {
+        transform: scale(1);
+        width: 250px;
+        margin: 20px auto 0;
+    }
+    .promo-action { margin: 20px 0; }
+}
+
+/* --- Responsif Mobile (Agar tidak hancur di HP) --- */
+@media (max-width: 992px) {
+    .zen-card-promo {
+        flex-direction: column; /* Kembali ke bawah hanya saat di layar HP */
+        text-align: center;
+        padding: 40px 30px;
+    }
+    
+    .promo-text { text-align: center; }
+    .promo-text p { margin: 0 auto 25px; }
+    .promo-image-container { justify-content: center; margin-top: 20px; }
+}
+
+/* 8. Responsif Mobile */
+@media (max-width: 768px) {
+    .mascot-quote-box, .zen-card-promo {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    .promo-image-container img {
+        width: 240px;
+        margin-top: 20px;
+    }
+    
+    .quote-actions {
+        flex-direction: column;
+    }
+    
+    .btn-outline {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* 1. Definisikan animasinya (sudah benar, kita pertahankan) */
+@keyframes floatAnim {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px); /* Naik 15px agar tidak terlalu jauh melompat */
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* 2. Targetkan container gambar kartu Zen Card */
+/* Kita tembak langsung class pembungkus kartunya agar ketiga kartu bergerak satu kesatuan */
+.zen-card-visual, 
+.zen-cards-container img,
+[class*="zen-card"] img { 
+    display: inline-block; 
+    animation: floatAnim 3s ease-in-out infinite !important;
+    will-change: transform;
+}
+
+/* 3. Jika kamu ingin setiap kartu gerakannya sedikit berbeda (biar lebih alami), 
+   kamu bisa tambahkan delay sedikit: */
+.zen-card-visual img:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.zen-card-visual img:nth-child(3) {
+    animation-delay: 0.4s;
+}
